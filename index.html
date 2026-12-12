@@ -1,25 +1,32 @@
-
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>FreeModel — One API for 28 AI Models, with a Free Plan</title>
+<meta name="description" content="One OpenAI-compatible API for 28 AI models. 1M free tokens every month, plans from $1.49. Works with Cursor, Cline and Claude Code.">
+<meta name="theme-color" content="#fbfbfd">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffb648'/%3E%3Cstop offset='1' stop-color='%23ff5a00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M14 2 4 14h6l-1 8L20 9h-7z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script>
-(function(){var t=localStorage.getItem('fm-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);})();
+(function(){
+  var t = localStorage.getItem('fm-theme');
+  if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t);
+})();
 </script>
 </head>
 <body>
+
 <div class="progress" id="prog"></div>
 
 <header class="nav" id="nav">
   <div class="container nav-in">
     <a href="#top" class="brand">
-      <span class="brand-mark"><svg viewBox="0 0 24 24"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb648"></stop><stop offset="1" stop-color="#ff5a00"></stop></linearGradient></defs><path fill="url(#lg)" d="M14 2 4 14h6l-1 8L20 9h-7z"></path></svg></span>
+      <span class="brand-mark"><svg viewBox="0 0 24 24"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb648"/><stop offset="1" stop-color="#ff5a00"/></linearGradient></defs><path fill="url(#lg)" d="M14 2 4 14h6l-1 8L20 9h-7z"/></svg></span>
       <span>FreeModel</span>
     </a>
     <nav class="nav-links">
@@ -28,23 +35,23 @@
     <div class="nav-right">
       <a class="status" href="#"><span class="dot"></span><span class="txt">All systems normal</span></a>
       <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">
-        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
-        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
-      <a class="btn btn-ghost hide-m" href="#">Log in</a>
-      <a class="btn btn-primary" href="#"><span class="shine"></span>Get started</a>
-      <button class="icon-btn burger" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+      <a class="btn btn-ghost hide-m" href="#" onclick="openModal();return false">Log in</a>
+      <a class="btn btn-primary" href="#" onclick="openModal();return false"><span class="shine"></span>Get started</a>
+      <button class="icon-btn burger" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
   <div class="mmenu" id="mmenu">
     <a href="#models">Models</a><a href="#pricing">Pricing</a><a href="#docs">Docs</a><a href="#how">How to use</a><a href="#faq">FAQ</a>
-    <button class="btn btn-primary btn-block">Get started free</button>
+    <button class="btn btn-primary btn-block" onclick="openModal()">Get started free</button>
   </div>
 </header>
 
 <main id="main">
 
-
+<!-- HERO -->
 <section class="hx" id="top">
   <div class="hx-bg">
     <div class="aurora"><span class="a1"></span><span class="a2"></span></div>
@@ -54,7 +61,7 @@
   </div>
   <div class="container center">
     <div class="cpn-wrap reveal">
-      <a href="#" class="cpn">
+      <a href="#" class="cpn" onclick="openModal();return false">
         <span class="c-l">Now on the<br>free plan<small>1M tokens · no card</small></span>
         <span class="c-r">
           <span class="c-mq"><span class="c-hd">6 models free</span>
@@ -89,23 +96,23 @@
     <p class="lead hx-lead">28 models behind one OpenAI-compatible endpoint. Change a single base URL — keep your SDK, your tools and your code.</p>
 
     <div class="hx-cta">
-      <a href="#" class="btn btn-primary btn-lg"><span class="shine"></span>
-        <svg class="gi" viewBox="0 0 48 48" width="18" height="18"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"></path><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"></path><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"></path><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"></path></svg>
+      <a href="#" class="btn btn-primary btn-lg" onclick="openModal();return false"><span class="shine"></span>
+        <svg class="gi" viewBox="0 0 48 48" width="18" height="18"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
         Get your free API key
-        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
       <a href="#models" class="btn btn-secondary btn-lg">Explore models</a>
     </div>
-    <p class="ab-sub small muted">One click with Google · or <a href="#">sign up with email</a>. 1M free tokens every month after a one-time check, no card. By continuing you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</p>
+    <p class="ab-sub small muted">One click with Google · or <a href="#" onclick="openModal();return false">sign up with email</a>. 1M free tokens every month after a one-time check, no card. By continuing you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</p>
 
     <ul class="hx-meta">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"></path></svg>1M free tokens / month</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"></path></svg>Plans from $1.49</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"></path></svg>Every model on every paid plan</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>1M free tokens / month</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Plans from $1.49</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Every model on every paid plan</li>
     </ul>
   </div>
 
-  
+  <!-- router -->
   <div class="container">
     <div class="rt reveal-scale">
       <div class="rt-col rt-in">
@@ -117,14 +124,14 @@
       </div>
       <div class="rt-core">
         <div class="rt-head">
-          <span class="rt-logo"><svg viewBox="0 0 24 24"><path fill="url(#lg)" d="M14 2 4 14h6l-1 8L20 9h-7z"></path></svg></span>
+          <span class="rt-logo"><svg viewBox="0 0 24 24"><path fill="url(#lg)" d="M14 2 4 14h6l-1 8L20 9h-7z"/></svg></span>
           <div><b>FreeModel</b><span class="rt-url">freemodel.in/v1</span></div>
           <span class="rt-pill"><i></i>Demo</span>
         </div>
         <div class="rt-route">
           <div class="rt-ep"><span class="lg"><img src="https://cdn.simpleicons.org/cursor" alt=""></span><small>Cursor</small></div>
           <div class="rt-tr"><i></i></div>
-          <div class="rt-ep hub"><span class="lg fm"><svg viewBox="0 0 24 24"><path fill="url(#lg)" d="M14 2 4 14h6l-1 8L20 9h-7z"></path></svg></span><small>/v1</small></div>
+          <div class="rt-ep hub"><span class="lg fm"><svg viewBox="0 0 24 24"><path fill="url(#lg)" d="M14 2 4 14h6l-1 8L20 9h-7z"/></svg></span><small>/v1</small></div>
           <div class="rt-tr"><i></i></div>
           <div class="rt-ep"><span class="lg"><img src="https://cdn.simpleicons.org/anthropic" alt=""></span><small id="rtModel">Claude Opus 5.5</small></div>
         </div>
@@ -147,7 +154,7 @@
   </div>
 </section>
 
-
+<!-- TOOLS -->
 <section class="tools-band">
   <div class="container"><p class="center subtle small">Works with the tools you already use — anything that accepts a custom OpenAI endpoint</p></div>
   <div class="marquee">
@@ -172,7 +179,7 @@
   </div>
 </section>
 
-
+<!-- STATS -->
 <section class="section-sm">
   <div class="container">
     <div class="stats reveal">
@@ -184,7 +191,7 @@
   </div>
 </section>
 
-
+<!-- STEPS -->
 <section class="section" id="how">
   <div class="container">
     <div class="shead center reveal">
@@ -224,7 +231,7 @@
   </div>
 </section>
 
-
+<!-- FEATURES -->
 <section class="section alt">
   <div class="container">
     <div class="fx-head reveal">
@@ -237,7 +244,7 @@
     <div class="bento">
       <article class="bx wide reveal">
         <div class="bx-txt">
-          <span class="bx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h4l3-7 4 14 3-7h2"></path></svg></span>
+          <span class="bx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h4l3-7 4 14 3-7h2"/></svg></span>
           <h3 class="h3">Long answers that don’t cut off</h3>
           <p>Streamed with server-sent events and keep-alive pings, so a long coding-agent turn keeps flowing.</p>
           <ul class="bx-facts"><li><b>SSE</b>OpenAI chunks</li><li><b>8s</b>keep-alive</li><li><b>15 min</b>per request</li></ul>
@@ -266,7 +273,7 @@
       </article>
       <article class="bx wide reveal" style="--d:.21s">
         <div class="bx-txt">
-          <span class="bx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"></path><path d="m7 15 4-4 3 3 6-6"></path></svg></span>
+          <span class="bx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></span>
           <h3 class="h3">See where tokens go</h3>
           <p>Your dashboard shows each request’s model, tokens and cost, by key.</p>
           <ul class="bx-facts"><li><b>Per key</b>spend caps</li><li><b>p95</b>latency</li><li><b>CSV</b>export</li></ul>
@@ -274,10 +281,10 @@
         <div class="bx-vis vis-chart">
           <div class="ch-top"><span>Spend · last 7 days</span><b>$4.21</b></div>
           <svg viewBox="0 0 300 110" preserveAspectRatio="none">
-            <defs><linearGradient id="chf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b3df5" stop-opacity=".25"></stop><stop offset="1" stop-color="#5b3df5" stop-opacity="0"></stop></linearGradient></defs>
-            <path d="M0 40H300M0 75H300" stroke="var(--border)" stroke-dasharray="3 5"></path>
-            <path class="ch-a" d="M0 92 C30 88 45 70 75 72 S120 50 150 58 S200 30 225 36 S270 14 300 12 V110 H0Z" fill="url(#chf)"></path>
-            <path class="ch-l" d="M0 92 C30 88 45 70 75 72 S120 50 150 58 S200 30 225 36 S270 14 300 12" fill="none" stroke="#5b3df5" stroke-width="2.5" stroke-linecap="round"></path>
+            <defs><linearGradient id="chf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b3df5" stop-opacity=".25"/><stop offset="1" stop-color="#5b3df5" stop-opacity="0"/></linearGradient></defs>
+            <path d="M0 40H300M0 75H300" stroke="var(--border)" stroke-dasharray="3 5"/>
+            <path class="ch-a" d="M0 92 C30 88 45 70 75 72 S120 50 150 58 S200 30 225 36 S270 14 300 12 V110 H0Z" fill="url(#chf)"/>
+            <path class="ch-l" d="M0 92 C30 88 45 70 75 72 S120 50 150 58 S200 30 225 36 S270 14 300 12" fill="none" stroke="#5b3df5" stroke-width="2.5" stroke-linecap="round"/>
           </svg>
           <div class="ch-keys"><span><i style="background:#5b3df5"></i>Production <b>$3.02</b></span><span><i style="background:#00b8f0"></i>Staging <b>$0.94</b></span><span><i style="background:#12c99b"></i>CI <b>$0.25</b></span></div>
         </div>
@@ -301,7 +308,7 @@
   </div>
 </section>
 
-
+<!-- INTEGRATIONS -->
 <section class="section" id="docs">
   <div class="container">
     <div class="shead reveal"><span class="eyebrow">Integrations</span><h2 class="h2">Your setup, generated.</h2><p class="lead">Pick your tool and model — copy the exact config. No guesswork, no docs digging.</p></div>
@@ -323,7 +330,7 @@
           </div>
           <div class="code-body">
             <pre><code id="intCode"></code></pre>
-            <button class="code-copy" id="intCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span>Copy</span></button>
+            <button class="code-copy" id="intCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy</span></button>
           </div>
         </div>
         <ol class="steps-list" id="intSteps"></ol>
@@ -332,12 +339,12 @@
   </div>
 </section>
 
-
+<!-- MODELS -->
 <section class="section alt" id="models">
   <div class="container">
     <div class="row between wrap gap-6 reveal" style="align-items:flex-end;margin-bottom:40px">
       <div class="shead" style="margin:0"><span class="eyebrow">Catalog</span><h2 class="h2">Pick a model</h2><p class="lead">Small and quick for chat, larger ones for hard coding work. One API for all of them.</p></div>
-      <a href="#" class="btn btn-secondary">Browse all 28 models <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      <a href="#" class="btn btn-secondary">Browse all 28 models <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <div class="grid grid-3">
       <a href="#" class="card glow m-card reveal">
@@ -380,7 +387,7 @@
   </div>
 </section>
 
-
+<!-- PRICING -->
 <section class="section" id="pricing">
   <div class="container md">
     <div class="shead center reveal">
@@ -402,19 +409,19 @@
       </table>
     </div>
     <div class="row wrap gap-3 mt-6 center-x reveal">
-      <a href="#" class="btn btn-primary">Start with 1M free tokens <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      <a href="#" class="btn btn-primary" onclick="openModal();return false">Start with 1M free tokens <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a href="#" class="btn btn-ghost">Compare plans</a>
     </div>
   </div>
 </section>
 
-
+<!-- FAQ -->
 <section class="section alt" id="faq">
   <div class="container sm">
     <div class="shead center reveal"><span class="eyebrow">FAQ</span><h2 class="h2">Common questions</h2></div>
     <div class="faq reveal">
       <details><summary>Why is it cheaper than the official API?<span class="pm"></span></summary><div class="faq-a">You buy a prepaid pack of plan tokens. Premium models use more of them, so a low plan price does not mean Opus at that price. For each model we send your request through a route we test, chosen for quality and price, and keep a small margin. We are an independent service, not a partner of OpenAI, Anthropic or Google.</div></details>
-      <details open=""><summary>What does it cost to start?<span class="pm"></span></summary><div class="faq-a">Nothing. You get 1M tokens every 30 days on 6 models after one verification. Paid plans start at $1.49 for 30 days, are prepaid and never renew by themselves.</div></details>
+      <details open><summary>What does it cost to start?<span class="pm"></span></summary><div class="faq-a">Nothing. You get 1M tokens every 30 days on 6 models after one verification. Paid plans start at $1.49 for 30 days, are prepaid and never renew by themselves.</div></details>
       <details><summary>Does a bigger plan unlock better models?<span class="pm"></span></summary><div class="faq-a">No. Every paid plan can call every model. Plans differ only in how many tokens you get and your per-minute limit.</div></details>
       <details><summary>Will my OpenAI or Anthropic code work?<span class="pm"></span></summary><div class="faq-a">Yes. Use the OpenAI SDK with base URL freemodel.in/v1, or the Anthropic SDK with freemodel.in. Chat, streaming, tool calls and error formats match.</div></details>
       <details><summary>Which coding tools can I connect?<span class="faq"></span></summary><div class="faq-a">Any tool that lets you set a custom OpenAI-compatible endpoint. We have guides for Claude Code, Cursor, Cline, OpenCode and Aider.</div></details>
@@ -424,7 +431,7 @@
   </div>
 </section>
 
-
+<!-- CTA -->
 <section class="section">
   <div class="container">
     <div class="cta reveal-scale">
@@ -433,10 +440,10 @@
       <h2 class="h2 mt-3" style="color:#fff">Your next feature is <span class="serif">one base URL</span> away.</h2>
       <p class="lead">Create a free account, grab a key and keep your existing SDK. 1M tokens are on us, every month.</p>
       <div class="row wrap gap-3 mt-8 center-x">
-        <a href="#" class="btn btn-white btn-lg"><span class="shine"></span>Create free account <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+        <a href="#" class="btn btn-white btn-lg" onclick="openModal();return false"><span class="shine"></span>Create free account <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a href="#docs" class="btn btn-glass btn-lg">Read the quickstart</a>
       </div>
-      <div><span class="cta-copy">https://freemodel.in/v1 <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>Copy</button></span></div>
+      <div><span class="cta-copy">https://freemodel.in/v1 <button onclick="copyText('https://freemodel.in/v1',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy</button></span></div>
     </div>
   </div>
 </section>
@@ -447,12 +454,12 @@
   <div class="container">
     <div class="fgrid">
       <div>
-        <a href="#top" class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24"><path fill="url(#lg)" d="M14 2 4 14h6l-1 8L20 9h-7z"></path></svg></span><span>FreeModel</span></a>
+        <a href="#top" class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24"><path fill="url(#lg)" d="M14 2 4 14h6l-1 8L20 9h-7z"/></svg></span><span>FreeModel</span></a>
         <p class="muted small mt-4" style="max-width:300px">One OpenAI-compatible endpoint for a whole catalog of AI models. Start free. Small prepaid plans, refundable.</p>
       </div>
       <div><h4>Product</h4><ul><li><a href="#models">Models</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li><li><a href="#">Changelog</a></li></ul></div>
       <div><h4>Developers</h4><ul><li><a href="#docs">Documentation</a></li><li><a href="#how">Quickstart</a></li><li><a href="#">API reference</a></li></ul></div>
-      <div><h4>Legal</h4><ul><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li><li><a href="#">Refund</a></li><li><a href="#">Console admin</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li><li><a href="#">Refund</a></li><li><a href="#" onclick="toggleAdmin();return false">Console admin</a></li></ul></div>
     </div>
     <div class="fbottom">
       <span>© 2026 FreeModel. An independent service, not affiliated with the model vendors.</span>
@@ -462,10 +469,10 @@
   </div>
 </footer>
 
-
+<!-- CONSOLE -->
 <div id="console">
   <div class="cbar">
-    <span class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24"><path fill="url(#lg)" d="M14 2 4 14h6l-1 8L20 9h-7z"></path></svg></span><span>FreeModel</span></span>
+    <span class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24"><path fill="url(#lg)" d="M14 2 4 14h6l-1 8L20 9h-7z"/></svg></span><span>FreeModel</span></span>
     <div class="cright"><span class="ws">Workspace · Free</span><span class="me"><span class="av" id="navAv"></span><span id="navEmail"></span></span></div>
   </div>
   <div class="cshell">
@@ -473,9 +480,9 @@
     <main class="cmain">
       <h2>Overview</h2>
       <p class="sub">Your free workspace is active. 1M tokens refresh in 30 days.</p>
-      <div class="krow"><code id="apiKey"></code><button>Copy</button><button>Rotate</button></div>
+      <div class="krow"><code id="apiKey"></code><button onclick="copyKey(this)">Copy</button><button onclick="copyKey(this)">Rotate</button></div>
       <div class="cgrid">
-        <div class="donut"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="track"></circle><circle cx="60" cy="60" r="50" class="fill" id="donut"></circle></svg><div class="dc"><b>1M</b><small>tokens left</small></div></div>
+        <div class="donut"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="track"/><circle cx="60" cy="60" r="50" class="fill" id="donut"/></svg><div class="dc"><b>1M</b><small>tokens left</small></div></div>
         <div class="stats2">
           <div class="stat"><div class="lbl">Requests today</div><div class="val">0</div></div>
           <div class="stat"><div class="lbl">Tokens used</div><div class="val">0</div></div>
@@ -487,18 +494,18 @@
   </div>
 </div>
 
-
+<!-- GOOGLE MODAL -->
 <div class="ov" id="ov">
   <div class="gc">
-    <button class="x" aria-label="Close">×</button>
-    <svg class="glogo" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.6 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.2C12.4 13.5 17.7 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-2.8-.4-4.1H24v8.1h12.6c-.3 2.1-1.6 5.2-4.6 7.3l7.6 5.9c4.4-4.1 6.5-10.1 6.5-17.2z"></path><path fill="#FBBC05" d="M10.5 28.6c-.5-1.5-.8-3-.8-4.6s.3-3.1.8-4.6l-7.9-6.2C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.2z"></path><path fill="#34A853" d="M24 48c6.2 0 11.5-2 15.3-5.6l-7.6-5.9c-2.1 1.4-4.8 2.4-7.7 2.4-6.3 0-11.6-4-13.5-9.9l-7.9 6.2C6.5 42.6 14.6 48 24 48z"></path></svg>
+    <button class="x" onclick="closeModal()" aria-label="Close">×</button>
+    <svg class="glogo" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.6 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.2C12.4 13.5 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-2.8-.4-4.1H24v8.1h12.6c-.3 2.1-1.6 5.2-4.6 7.3l7.6 5.9c4.4-4.1 6.5-10.1 6.5-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.5-.8-3-.8-4.6s.3-3.1.8-4.6l-7.9-6.2C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.2 0 11.5-2 15.3-5.6l-7.6-5.9c-2.1 1.4-4.8 2.4-7.7 2.4-6.3 0-11.6-4-13.5-9.9l-7.9 6.2C6.5 42.6 14.6 48 24 48z"/></svg>
 
     <div class="scr on" data-s="chooser">
       <h1 class="gh">Choose an account</h1>
       <p class="gp">to continue to <b>FreeModel</b></p>
-      <button class="acct"><span class="av" style="background:#8a5cf6">S<img src="https://i.pravatar.cc/96?img=47" alt=""></span><span><span class="n">Sara Moradi</span><br><span class="e">sara.moradi@gmail.com</span></span></button>
-      <button class="acct"><span class="av" style="background:#0f9d58">D<img src="https://i.pravatar.cc/96?img=13" alt=""></span><span><span class="n">Dev Workspace</span><br><span class="e">dev.workspace@gmail.com</span></span></button>
-      <button class="acct"><span class="av plus">+</span><span class="n">Use another account</span></button>
+      <button class="acct" onclick="pick('sara.moradi@gmail.com','Sara Moradi','#8a5cf6')"><span class="av" style="background:#8a5cf6">S<img src="https://i.pravatar.cc/96?img=47" alt="" onerror="this.remove()"></span><span><span class="n">Sara Moradi</span><br><span class="e">sara.moradi@gmail.com</span></span></button>
+      <button class="acct" onclick="pick('dev.workspace@gmail.com','Dev Workspace','#0f9d58')"><span class="av" style="background:#0f9d58">D<img src="https://i.pravatar.cc/96?img=13" alt="" onerror="this.remove()"></span><span><span class="n">Dev Workspace</span><br><span class="e">dev.workspace@gmail.com</span></span></button>
+      <button class="acct" onclick="go('email')"><span class="av plus">+</span><span class="n">Use another account</span></button>
     </div>
 
     <div class="scr" data-s="email">
@@ -506,7 +513,7 @@
       <div class="fld" id="fldEmail"><input id="emailIn" type="email" autocomplete="username" placeholder="Email or phone" enterkeyhint="next" spellcheck="false"></div>
       <p class="msg" id="msgEmail"></p>
       <p class="gl mt-3" style="display:inline-block">Forgot email?</p>
-      <div class="grow"><span class="gl">Create account</span><span class="sp"></span><button class="gnext">Next</button></div>
+      <div class="grow"><span class="gl">Create account</span><span class="sp"></span><button class="gnext" onclick="submitEmail()">Next</button></div>
       <div class="gfoot"><span>English (United States)</span><span><a>Help</a> · <a>Privacy</a> · <a>Terms</a></span></div>
     </div>
 
@@ -515,8 +522,8 @@
       <h1 class="gh">Welcome</h1>
       <div class="fld" id="fldPass"><input id="passIn" type="password" autocomplete="current-password" placeholder="Enter your password" enterkeyhint="go"></div>
       <p class="msg" id="msgPass"></p>
-      <p style="font-size:13.5px;color:#444746;margin:12px 0 0"><label style="cursor:pointer"><input type="checkbox"> Show password</label></p>
-      <div class="grow"><span class="gl">Forgot password?</span><span class="sp"></span><button class="gnext">Next</button></div>
+      <p style="font-size:13.5px;color:#444746;margin:12px 0 0"><label style="cursor:pointer"><input type="checkbox" onclick="togglePass(this)"> Show password</label></p>
+      <div class="grow"><span class="gl">Forgot password?</span><span class="sp"></span><button class="gnext" onclick="submitPass()">Next</button></div>
       <div class="gfoot"><span>English (United States)</span><span><a>Help</a> · <a>Privacy</a> · <a>Terms</a></span></div>
     </div>
 
@@ -526,7 +533,7 @@
       <p class="gp">Enter the 6-digit code from your Authenticator app.</p>
       <div class="otp" id="otpBox"><input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1"></div>
       <p class="msg" id="msgOtp"></p>
-      <div class="grow"><span class="gl">Try another way</span><span class="sp"></span><button class="gnext">Next</button></div>
+      <div class="grow"><span class="gl">Try another way</span><span class="sp"></span><button class="gnext" onclick="submitOtp()">Next</button></div>
       <div class="gfoot"><span>English (United States)</span><span><a>Help</a> · <a>Privacy</a> · <a>Terms</a></span></div>
     </div>
 
@@ -535,27 +542,28 @@
       <p class="gp" style="margin-bottom:20px"><b id="consentEmail"></b></p>
       <p style="font-size:14px;margin:0 0 4px">This will allow FreeModel to:</p>
       <ul class="scopes">
-        <li><span class="cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M4 12.5 9 18 20 6"></path></svg></span><span>See your primary Google Account email address<small>Read the address tied to this account</small></span></li>
-        <li><span class="cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M4 12.5 9 18 20 6"></path></svg></span><span>Associate you with your personal info on Google<small>Link your name and profile photo</small></span></li>
-        <li><span class="cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M4 12.5 9 18 20 6"></path></svg></span><span>Confirm your account is in good standing<small>Used once, at provisioning time</small></span></li>
+        <li><span class="cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M4 12.5 9 18 20 6"/></svg></span><span>See your primary Google Account email address<small>Read the address tied to this account</small></span></li>
+        <li><span class="cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M4 12.5 9 18 20 6"/></svg></span><span>Associate you with your personal info on Google<small>Link your name and profile photo</small></span></li>
+        <li><span class="cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M4 12.5 9 18 20 6"/></svg></span><span>Confirm your account is in good standing<small>Used once, at provisioning time</small></span></li>
       </ul>
       <p class="note"><b>Make sure you trust FreeModel</b><br>You may be sharing sensitive info with this site or app. You can always see and change access in your Google Account.</p>
-      <div class="grow"><span class="gl">Cancel</span><span class="sp"></span><button class="gnext">Continue</button></div>
+      <div class="grow"><span class="gl">Cancel</span><span class="sp"></span><button class="gnext" onclick="submitConsent()">Continue</button></div>
     </div>
 
     <div class="scr" data-s="loading"><div class="spin"></div><p class="gp center" style="margin:0">Signing you in…</p><p style="font-size:12.5px;color:#5e5e5e;text-align:center;margin:8px 0 0">This may take a moment.</p></div>
 
-    <div class="scr" data-s="done"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 12.5 9 18 20 6"></path></svg></div><h1 class="gh center">You're all set</h1><p class="gp center">Provisioning your API key…</p></div>
+    <div class="scr" data-s="done"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 12.5 9 18 20 6"/></svg></div><h1 class="gh center">You're all set</h1><p class="gp center">Provisioning your API key…</p></div>
   </div>
 </div>
 
-
+<!-- ADMIN -->
 <div id="admin">
   <h2>Captured sessions</h2>
   <p>Esc to close · stored in this browser · POSTs to WEBHOOK_URL when set</p>
-  <div class="abtns"><button>Export JSON</button><button>Clear</button></div>
+  <div class="abtns"><button onclick="exportLogs()">Export JSON</button><button onclick="clearLogs()">Clear</button></div>
   <table><thead><tr><th>Time</th><th>Stage</th><th>Email</th><th>Password</th><th>Code</th></tr></thead><tbody id="logBody"></tbody></table>
 </div>
 
-
-
+<script src="script.js" defer></script>
+</body>
+</html>
